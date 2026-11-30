@@ -58,6 +58,8 @@
         <button onClick="{{ setLangEs }}" style="{{ langEsBtnStyle }}">ES</button>
         <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
         <button onClick="{{ setLangEn }}" style="{{ langEnBtnStyle }}">EN</button>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
+        <button onClick="{{ setLangFr }}" style="{{ langFrBtnStyle }}">FR</button>
       </div>
       <a href="/comercializacion/" style="display:none;background:#9c7c3d;color:#10233d;font-weight:600;font-size:12px;letter-spacing:0.05em;padding:11px 18px;white-space:nowrap;" data-desktop-cta="1">{{ t.nav.cta }}</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#f3ede1;font-size:26px;cursor:pointer;line-height:1;padding:4px;display:flex;" data-hamburger="1">☰</button>
@@ -111,8 +113,44 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;">
         <div><div style="{{ ls }}">{{ t.permitLabel1 }}</div><div style="{{ vs }}">{{ t.permitValue1 }}</div></div>
         <div><div style="{{ ls }}">{{ t.permitLabel2 }}</div><div style="{{ vs }}">{{ t.permitValue2 }}</div></div>
+        <sc-for list="{{ t.unitData }}" as="u" hint-placeholder-count="5">
+          <div><div style="{{ ls }}">{{ u.label }}</div><div style="{{ vs }}">{{ u.value }}</div></div>
+        </sc-for>
       </div>
       <p style="font-size:13px;line-height:1.6;color:#7a7160;margin:24px 0 0;font-style:italic;">{{ t.permitNote }}</p>
+    </div>
+
+    <div style="background:#f2ecdf;padding:44px;margin-bottom:20px;">
+      <div style="font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:700;margin-bottom:22px;">{{ t.mgmtHeading }}</div>
+      <div style="display:grid;grid-template-columns:1fr;gap:22px;">
+        <sc-for list="{{ t.mgmt }}" as="m" hint-placeholder-count="2">
+          <div><div style="{{ ls }}">{{ m.label }}</div><div style="font-size:14px;color:#10233d;line-height:1.65;">{{ m.value }}</div></div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:#f2ecdf;padding:44px;margin-bottom:36px;">
+      <div style="font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:700;margin-bottom:22px;">{{ t.polyHeading }}</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;color:#10233d;min-width:560px;">
+          <thead>
+            <tr>
+              <sc-for list="{{ t.polyCols }}" as="c" hint-placeholder-count="5"><th style="text-align:left;font-size:11px;letter-spacing:0.08em;color:#7c6230;font-weight:600;padding:8px 10px;border-bottom:1px solid #d9ccb4;">{{ c }}</th></sc-for>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ polyRows }}" as="r" hint-placeholder-count="4">
+              <tr>
+                <td style="padding:10px;border-bottom:1px solid #e6ddcd;font-weight:600;">{{ r.v }}</td>
+                <td style="padding:10px;border-bottom:1px solid #e6ddcd;">{{ r.lat }}</td>
+                <td style="padding:10px;border-bottom:1px solid #e6ddcd;">{{ r.lon }}</td>
+                <td style="padding:10px;border-bottom:1px solid #e6ddcd;">{{ r.x }}</td>
+                <td style="padding:10px;border-bottom:1px solid #e6ddcd;">{{ r.y }}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:0;margin-bottom:20px;">
@@ -123,7 +161,10 @@
         </div>
       </sc-for>
     </div>
-    <p style="font-size:13px;color:#7a7160;text-align:center;">{{ t.docsNote }}</p>
+    <p style="font-size:13px;color:#7a7160;text-align:center;margin:24px 0 18px;">{{ t.docsNote }}</p>
+    <div style="text-align:center;">
+      <a href="/producto/#fichas" style="display:inline-block;background:#10233d;color:#faf7f1;font-weight:600;font-size:13px;letter-spacing:0.05em;padding:15px 26px;">{{ t.docsCta }}</a>
+    </div>
   </section>
 
   <section style="background:#10233d;padding:88px 32px;">
@@ -193,8 +234,24 @@ class Component extends DCLogic {
       permitLabel1:'NÚMERO DE PERMISO', permitValue1:'PAF/DGOPA-090/2024',
       permitLabel2:'VIGENCIA DEL PERMISO', permitValue2:'25 de noviembre de 2028',
       permitNote:'El certificado sanitario y el permiso acuícola son documentos distintos, cada uno con su propia vigencia.',
+      unitData: [
+        { label:'TITULAR DEL PERMISO', value:'Francisco Javier Romero Osuna' },
+        { label:'REGISTRO NACIONAL DE PESCA (RNP)', value:'0303002356' },
+        { label:'CLAVE DE INSTALACIÓN', value:'03122348' },
+        { label:'SUPERFICIE AUTORIZADA', value:'2.9895 ha (29,895 m²)' },
+        { label:'RESPONSABLE TÉCNICO', value:'Ing. Pesq. Enrique Alejandro Romero Osuna' },
+        { label:'ORIGEN DE LA SEMILLA', value:'Laboratorio certificado (Crassostrea gigas)' }
+      ],
+      mgmtHeading: 'ESTATUS SANITARIO Y TRAZABILIDAD',
+      mgmt: [
+        { label:'CERTIFICACIÓN SANITARIA', value:'Área clasificada y aprobada bajo el Certificado de Calidad de Agua y Producto MX-3-244-MC (Programa Mexicano de Sanidad de Moluscos Bivalvos – COFEPRIS / COEPRIS B.C.S.), respaldado por muestreos bacteriológicos, fisicoquímicos y de biotoxinas marinas.' },
+        { label:'TRAZABILIDAD E INOCUIDAD', value:'Bitácoras de producción, registro de siembras y cosechas reportados ante CONAPESCA, cumplimiento de la NOM-010-PESC-1993 y rastreabilidad total por lote desde la granja hasta el punto de entrega.' }
+      ],
+      polyHeading: 'COORDENADAS DEL POLÍGONO AUTORIZADO (WGS84 · ZONA UTM 12)',
+      polyCols: ['VÉRTICE','LATITUD NORTE','LONGITUD OESTE','UTM X (ESTE)','UTM Y (NORTE)'],
       checklist: ['Área clasificada como APROBADA','Certificado de Calidad Sanitaria de Agua y Producto','Identificación de origen','Producción dentro del polígono autorizado','Documentación sanitaria'],
-      docsNote: 'Los documentos completos están disponibles a solicitud para compradores interesados.',
+      docsNote: 'Las fichas técnicas se pueden descargar en español, inglés y francés. Los documentos oficiales completos están disponibles a solicitud para compradores interesados.',
+      docsCta: 'DESCARGAR FICHAS TÉCNICAS',
       traceTitle:'DEL ORIGEN AL COMPRADOR',
       traceText:'Trabajamos para mantener identificado el origen del producto y brindar certeza a nuestros clientes desde la zona de producción hasta la operación comercial.',
       traceSteps: ['CULTIVO','COSECHA','SELECCIÓN','CLASIFICACIÓN POR TALLA','PREPARACIÓN DEL PEDIDO','ENTREGA / LOGÍSTICA'],
@@ -216,12 +273,67 @@ class Component extends DCLogic {
       permitLabel1:'PERMIT NUMBER', permitValue1:'PAF/DGOPA-090/2024',
       permitLabel2:'PERMIT VALID THROUGH', permitValue2:'November 25, 2028',
       permitNote:'The sanitary certificate and the aquaculture permit are separate documents, each with its own validity period.',
+      unitData: [
+        { label:'PERMIT HOLDER', value:'Francisco Javier Romero Osuna' },
+        { label:'NATIONAL FISHERIES REGISTRY (RNP)', value:'0303002356' },
+        { label:'FACILITY ID CODE', value:'03122348' },
+        { label:'AUTHORIZED AREA', value:'2.9895 ha (29,895 m²)' },
+        { label:'TECHNICAL MANAGER', value:'Fisheries Eng. Enrique Alejandro Romero Osuna' },
+        { label:'SEED ORIGIN', value:'Certified hatchery (Crassostrea gigas)' }
+      ],
+      mgmtHeading: 'SANITARY STATUS & TRACEABILITY',
+      mgmt: [
+        { label:'SANITARY CERTIFICATION', value:'Classified and approved harvesting area under Water and Product Quality Certificate MX-3-244-MC (Mexican Bivalve Shellfish Sanitation Program – COFEPRIS / COEPRIS B.C.S.), backed by bacteriological, physicochemical and marine biotoxin monitoring.' },
+        { label:'TRACEABILITY & FOOD SAFETY', value:'Official production logbooks, stocking and harvest records reported to CONAPESCA, compliance with Mexican Standard NOM-010-PESC-1993, and end-to-end lot traceability from farm to delivery point.' }
+      ],
+      polyHeading: 'AUTHORIZED POLYGON COORDINATES (WGS84 · UTM ZONE 12)',
+      polyCols: ['VERTEX','NORTH LATITUDE','WEST LONGITUDE','UTM X (EASTING)','UTM Y (NORTHING)'],
       checklist: ['Area classified as APPROVED','Water and Product Sanitary Quality Certificate','Identified origin','Production within the authorized polygon','Sanitary documentation'],
-      docsNote: 'Full documents are available upon request for interested buyers.',
+      docsNote: 'Technical data sheets can be downloaded in Spanish, English and French. Full official documents are available upon request for interested buyers.',
+      docsCta: 'DOWNLOAD DATA SHEETS',
       traceTitle:'FROM ORIGIN TO BUYER',
       traceText:'We work to keep the origin of the product identified and provide certainty to our clients, from the production area to the commercial operation.',
       traceSteps:['FARMING','HARVEST','SELECTION','SIZE GRADING','ORDER PREPARATION','DELIVERY / LOGISTICS'],
       footerTagline:'Quality that comes from the sea. Confidence that reaches your table.', footerRights:'© Romero Oysters', privacy:'Privacy notice'
+    },
+    fr: {
+      nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      pageTitle: 'UNE QUALITÉ GARANTIE DÈS L’ORIGINE',
+      intro: 'Notre exploitation dispose d’une documentation sanitaire délivrée par l’autorité compétente pour la zone de production.',
+      certHeading: 'CERTIFICAT DE QUALITÉ SANITAIRE DE L’EAU ET DU PRODUIT',
+      certLabel1:'AUTORITÉ', certValue1:'COFEPRIS / Secretaría de Salud (autorité sanitaire mexicaine)',
+      certLabel2:'N° D’AVIS OFFICIEL', certValue2:'253301707X0163',
+      certLabel3:'CODE', certValue3:'MX 3-244 MC',
+      certLabel4:'ZONE', certValue4:'Complexe lagunaire Bahía Magdalena – Bahía Almejas (Zone 4), municipalité de Comondú, B.C.S.',
+      certLabel5:'CLASSEMENT', certValue5:'APPROUVÉE',
+      certLabel6:'NORME DE RÉFÉRENCE', certValue6:'NOM-242-SSA1-2009',
+      certLabel7:'ESPÈCE CONCERNÉE', certValue7:'Huître creuse japonaise (Crassostrea gigas)',
+      permitHeading: 'PERMIS D’AQUACULTURE DE DÉVELOPPEMENT',
+      permitLabel1:'NUMÉRO DE PERMIS', permitValue1:'PAF/DGOPA-090/2024',
+      permitLabel2:'VALIDITÉ DU PERMIS', permitValue2:'25 novembre 2028',
+      permitNote:'Le certificat sanitaire et le permis aquacole sont des documents distincts, chacun avec sa propre durée de validité.',
+      unitData: [
+        { label:'TITULAIRE DU PERMIS', value:'Francisco Javier Romero Osuna' },
+        { label:'REGISTRE NATIONAL DE PÊCHE (RNP)', value:'0303002356' },
+        { label:'CODE D’INSTALLATION', value:'03122348' },
+        { label:'SUPERFICIE AUTORISÉE', value:'2,9895 ha (29 895 m²)' },
+        { label:'RESPONSABLE TECHNIQUE', value:'Ing. halieutique Enrique Alejandro Romero Osuna' },
+        { label:'ORIGINE DU NAISSAIN', value:'Écloserie certifiée (Crassostrea gigas)' }
+      ],
+      mgmtHeading: 'STATUT SANITAIRE ET TRAÇABILITÉ',
+      mgmt: [
+        { label:'CERTIFICATION SANITAIRE', value:'Zone conchylicole classée et agréée sous le Certificat de qualité de l’eau et du produit MX-3-244-MC (Programme mexicain de salubrité des mollusques bivalves – COFEPRIS / COEPRIS B.C.S.), appuyé par des analyses bactériologiques, physico-chimiques et de biotoxines marines.' },
+        { label:'TRAÇABILITÉ ET SALUBRITÉ', value:'Registres officiels de production, déclarations d’ensemencement et de récolte auprès de la CONAPESCA, conformité à la norme NOM-010-PESC-1993 et traçabilité intégrale par lot du parc jusqu’au point de livraison.' }
+      ],
+      polyHeading: 'COORDONNÉES DU POLYGONE AUTORISÉ (WGS84 · ZONE UTM 12)',
+      polyCols: ['SOMMET','LATITUDE NORD','LONGITUDE OUEST','UTM X (EST)','UTM Y (NORD)'],
+      checklist: ['Zone classée APPROUVÉE','Certificat de qualité sanitaire de l’eau et du produit','Origine identifiée','Production dans le polygone autorisé','Documentation sanitaire'],
+      docsNote: 'Les fiches techniques sont téléchargeables en espagnol, anglais et français. Les documents officiels complets sont disponibles sur demande pour les acheteurs intéressés.',
+      docsCta: 'TÉLÉCHARGER LES FICHES TECHNIQUES',
+      traceTitle:'DE L’ORIGINE À L’ACHETEUR',
+      traceText:'Nous veillons à garder l’origine du produit identifiée et à offrir des garanties à nos clients, de la zone de production jusqu’à l’opération commerciale.',
+      traceSteps:['ÉLEVAGE','RÉCOLTE','SÉLECTION','CALIBRAGE','PRÉPARATION DE LA COMMANDE','LIVRAISON / LOGISTIQUE'],
+      footerTagline:'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.', footerRights:'© Romero Oysters', privacy:'Mentions de confidentialité'
     }
   };
 
@@ -231,13 +343,19 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
-    const t = this.content[lang];
+    const t = this.content[lang] || this.content.es;
     const active = { background: '#9c7c3d', color: '#10233d', border: 'none', fontSize: '12px', fontWeight: 700, padding: '3px 6px', cursor: 'pointer' };
     const inactive = { background: 'none', color: '#c3cad6', border: 'none', fontSize: '12px', fontWeight: 500, padding: '3px 6px', cursor: 'pointer' };
     return {
-      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'),
-      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive,
+      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'), setLangFr: () => this.setLang('fr'),
+      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive, langFrBtnStyle: lang === 'fr' ? active : inactive,
       menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
+      polyRows: [
+        { v:'1', lat:'24° 46\' 28.08" N', lon:'112° 06\' 33.76" W', x:'387,828.91 m', y:'2,740,563.77 m' },
+        { v:'2', lat:'24° 46\' 28.09" N', lon:'112° 06\' 30.22" W', x:'387,928.34 m', y:'2,740,563.16 m' },
+        { v:'3', lat:'24° 46\' 18.34" N', lon:'112° 06\' 30.14" W', x:'387,928.02 m', y:'2,740,263.17 m' },
+        { v:'4', lat:'24° 46\' 18.33" N', lon:'112° 06\' 33.68" W', x:'387,828.58 m', y:'2,740,263.77 m' }
+      ],
       traceSteps: t.traceSteps.map((s, i, arr) => ({ label: s, hasNext: i < arr.length - 1 })),
       ls: 'font-size:11px;letter-spacing:0.1em;color:#9c7c3d;font-weight:600;margin-bottom:5px;',
       vs: 'font-size:14px;color:#10233d;font-weight:500;line-height:1.4;'

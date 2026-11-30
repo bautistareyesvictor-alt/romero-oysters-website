@@ -58,6 +58,8 @@
         <button onClick="{{ setLangEs }}" style="{{ langEsBtnStyle }}">ES</button>
         <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
         <button onClick="{{ setLangEn }}" style="{{ langEnBtnStyle }}">EN</button>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
+        <button onClick="{{ setLangFr }}" style="{{ langFrBtnStyle }}">FR</button>
       </div>
       <a href="/comercializacion/" style="display:none;background:#9c7c3d;color:#10233d;font-weight:600;font-size:12px;letter-spacing:0.05em;padding:11px 18px;white-space:nowrap;" data-desktop-cta="1">{{ t.nav.cta }}</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#f3ede1;font-size:26px;cursor:pointer;line-height:1;padding:4px;display:flex;" data-hamburger="1">☰</button>
@@ -96,11 +98,58 @@
       <img src="/assets/photo-closed-oyster.jpg" alt="Ostión cerrado" style="width:100%;height:400px;object-fit:cover;" />
       <img src="/assets/photo-open-oyster-redshirt.jpg" alt="Ostión abierto" style="width:100%;height:400px;object-fit:cover;" />
     </div>
-    <div style="max-width:640px;margin:0 auto 64px;text-align:center;">
-      <div style="font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:600;margin-bottom:20px;">{{ t.sizesLabel }}</div>
-      <div style="display:flex;justify-content:center;gap:60px;flex-wrap:wrap;">
-        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#10233d;font-weight:600;">{{ t.size1 }}</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;color:#10233d;font-weight:600;">{{ t.size2 }}</div>
+    <div style="background:#10233d;padding:34px 38px;margin-bottom:56px;">
+      <div style="color:#c9a869;font-size:12px;letter-spacing:0.14em;font-weight:700;margin-bottom:10px;">{{ t.originTitle }}</div>
+      <p style="color:#e7e0d3;font-size:15px;line-height:1.75;margin:0;">{{ t.originText }}</p>
+    </div>
+
+    <div style="margin-bottom:64px;">
+      <div style="font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:700;margin-bottom:22px;">{{ t.specsLabel }}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:#e6ddcd;border:1px solid #e6ddcd;">
+        <sc-for list="{{ t.specs }}" as="spec" hint-placeholder-count="6">
+          <div style="background:#faf7f1;padding:20px 22px;">
+            <div style="font-size:11px;letter-spacing:0.1em;color:#7c6230;font-weight:600;margin-bottom:6px;">{{ spec.label }}</div>
+            <div style="font-size:15px;color:#10233d;line-height:1.5;">{{ spec.value }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:28px;">
+        <div>
+          <div style="font-size:11px;letter-spacing:0.1em;color:#7c6230;font-weight:600;margin-bottom:6px;">{{ t.morphLabel }}</div>
+          <p style="font-size:15px;line-height:1.7;color:#3a4452;margin:0;">{{ t.morphText }}</p>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:0.1em;color:#7c6230;font-weight:600;margin-bottom:6px;">{{ t.sensoryLabel }}</div>
+          <p style="font-size:15px;line-height:1.7;color:#3a4452;margin:0;">{{ t.sensoryText }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:64px;">
+      <div style="text-align:center;font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:700;margin-bottom:24px;">{{ t.sizesLabel }}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <sc-for list="{{ t.sizes }}" as="size" hint-placeholder-count="3">
+          <div style="border:1px solid #d9ccb4;padding:28px 24px;text-align:center;background:#fffdf8;">
+            <div style="font-size:12px;letter-spacing:0.12em;color:#7c6230;font-weight:700;margin-bottom:12px;">{{ size.name }}</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;color:#10233d;font-weight:600;line-height:1.1;">{{ size.length }}</div>
+            <div style="font-size:13px;color:#5c5142;margin-top:4px;">{{ size.inches }}</div>
+            <div style="height:1px;background:#e6ddcd;margin:16px 0;"></div>
+            <div style="font-size:11px;letter-spacing:0.1em;color:#7c6230;font-weight:600;">{{ t.weightLabel }}</div>
+            <div style="font-size:17px;color:#10233d;font-weight:600;margin-top:4px;">{{ size.weight }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:#f2ecdf;padding:38px;margin-bottom:56px;">
+      <div style="font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:700;margin-bottom:22px;">{{ t.packLabel }}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px;">
+        <sc-for list="{{ t.pack }}" as="p" hint-placeholder-count="3">
+          <div>
+            <div style="font-size:11px;letter-spacing:0.1em;color:#7c6230;font-weight:600;margin-bottom:6px;">{{ p.label }}</div>
+            <div style="font-size:15px;color:#10233d;line-height:1.6;">{{ p.value }}</div>
+          </div>
+        </sc-for>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:56px;">
@@ -113,7 +162,26 @@
         <p style="font-size:15px;line-height:1.75;color:#3a4452;margin:0;">{{ t.commercialText }}</p>
       </div>
     </div>
-    <p style="max-width:720px;margin:0 auto 44px;text-align:center;font-size:14px;line-height:1.7;color:#7a7160;font-style:italic;">{{ t.note }}</p>
+    <p style="max-width:720px;margin:0 auto 64px;text-align:center;font-size:14px;line-height:1.7;color:#7a7160;font-style:italic;">{{ t.note }}</p>
+
+    <div id="fichas" style="border-top:3px solid #9c7c3d;background:#fffdf8;padding:44px 38px;margin-bottom:56px;">
+      <div style="text-align:center;margin-bottom:30px;">
+        <div style="font-size:12px;letter-spacing:0.14em;color:#9c7c3d;font-weight:700;margin-bottom:10px;">{{ t.dlLabel }}</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.4vw,34px);font-weight:600;color:#10233d;margin:0 0 10px;">{{ t.dlTitle }}</h2>
+        <p style="font-size:14px;color:#5c5142;margin:0;line-height:1.6;">{{ t.dlText }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+        <sc-for list="{{ downloads }}" as="d" hint-placeholder-count="3">
+          <a href="{{ d.href }}" download="{{ d.file }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:14px;border:1px solid #10233d;padding:18px 20px;color:#10233d;background:#faf7f1;">
+            <span aria-hidden="true" style="background:#10233d;color:#faf7f1;font-size:12px;font-weight:700;letter-spacing:0.06em;padding:8px 9px;">{{ d.code }}</span>
+            <span style="display:flex;flex-direction:column;gap:2px;">
+              <span style="font-size:14px;font-weight:600;">{{ d.name }}</span>
+              <span style="font-size:12px;color:#5c5142;">{{ d.meta }}</span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
     <div style="text-align:center;">
       <a href="/comercializacion/" style="display:inline-block;background:#10233d;color:#faf7f1;font-weight:600;font-size:13px;letter-spacing:0.05em;padding:16px 30px;">{{ t.cta }}</a>
     </div>
@@ -155,8 +223,33 @@ class Component extends DCLogic {
   content = {
     es: {
       nav: { home:'INICIO', about:'NOSOTROS', product:'NUESTRO OSTIÓN', quality:'CALIDAD Y CERTIFICACIONES', production:'PRODUCCIÓN', gallery:'GALERÍA', commercial:'COMERCIALIZACIÓN', contact:'CONTACTO', cta:'SOLICITAR COTIZACIÓN' },
-      pageTitle: 'NUESTRO OSTIÓN', species: 'Ostión japonés — Crassostrea gigas',
-      sizesLabel: 'TALLAS DISPONIBLES', size1: '8–9 cm', size2: '10 cm en adelante',
+      pageTitle: 'PERLA DE LA POZA', species: 'Ostión japonés / Ostión del Pacífico — Crassostrea gigas',
+      originTitle: 'ORIGEN EN RESERVA NATURAL DE AGUAS PRÍSTINAS',
+      originText: 'Cultivado en una zona remota, alejada de núcleos poblacionales y de fuentes contaminantes urbanas, agrícolas o industriales, dentro de un ecosistema de manglar de alta pureza en el Complejo Lagunar Bahía Magdalena – Bahía Almejas, Baja California Sur, México.',
+      specsLabel: 'ESPECIFICACIONES DEL PRODUCTO',
+      specs: [
+        { label:'NOMBRE COMERCIAL', value:'Perla de la Poza' },
+        { label:'NOMBRE CIENTÍFICO', value:'Crassostrea gigas' },
+        { label:'PRODUCTOR / MARCA', value:'Ostiones Romero (Romero Oysters)' },
+        { label:'PRESENTACIÓN', value:'Vivo en concha entera (fresco) / Media concha' },
+        { label:'ARTE DE CULTIVO', value:'Long-line (líneas madres) y bolsas ostrícolas' },
+        { label:'DISPONIBILIDAD', value:'Todo el año, bajo programación y trazabilidad de lote' }
+      ],
+      morphLabel: 'MORFOLOGÍA DE CONCHA', morphText: 'Concha profunda, copa bien formada, dura y limpia; valva superior plana y valva inferior cóncava con interior nacarado brillante.',
+      sensoryLabel: 'PERFIL SENSORIAL', sensoryText: 'Carne firme, cremosa y de alto llenado, color marfil con manto oscuro definido. Sabor marino limpio, equilibrado entre salinidad oceánica y notas dulces minerales propias de aguas prístinas.',
+      sizesLabel: 'CALIBRES COMERCIALES', weightLabel: 'PESO PROMEDIO / PIEZA',
+      sizes: [
+        { name:'COCKTAIL / PETITE', length:'6.5 – 7.5 cm', inches:'2.5" – 3.0"', weight:'55 – 75 g' },
+        { name:'SELECTO / MEDIANO', length:'7.6 – 9.0 cm', inches:'3.0" – 3.5"', weight:'76 – 95 g' },
+        { name:'EXTRA / JUMBO', length:'> 9.0 cm', inches:'> 3.5"', weight:'> 95 g' }
+      ],
+      packLabel: 'EMPAQUE Y CONSERVACIÓN',
+      pack: [
+        { label:'EMPAQUE', value:'Caja encerada o hielera térmica con gel refrigerante (sin contacto directo con hielo dulce) y etiqueta de lote.' },
+        { label:'TEMPERATURA', value:'2 °C a 5 °C, cadena de frío.' },
+        { label:'VIDA DE ANAQUEL', value:'7–10 días en refrigeración; hasta 30 días en vivero marino filtrado.' }
+      ],
+      dlLabel: 'DESCARGAS', dlTitle: 'Fichas técnicas', dlText: 'Ficha técnica completa de Perla de la Poza en tres idiomas (PDF).',
       exportTitle: 'CALIDAD EXPORTACIÓN', exportText: 'Producto seleccionado conforme a características de talla y calidad requeridas por el comprador.',
       commercialTitle: 'CALIDAD COMERCIAL', commercialText: 'Producto destinado principalmente al mercado nacional, disponible de acuerdo con talla y condiciones comerciales.',
       note: 'La calidad exportación no implica autorización automática de exportación a cualquier país; las condiciones aplicables se confirman según el mercado de destino.',
@@ -165,13 +258,73 @@ class Component extends DCLogic {
     },
     en: {
       nav: { home:'HOME', about:'ABOUT US', product:'OUR OYSTER', quality:'QUALITY & CERTIFICATIONS', production:'PRODUCTION', gallery:'GALLERY', commercial:'COMMERCIAL', contact:'CONTACT', cta:'REQUEST A QUOTE' },
-      pageTitle: 'OUR OYSTER', species: 'Japanese oyster — Crassostrea gigas',
-      sizesLabel: 'AVAILABLE SIZES', size1: '8–9 cm', size2: '10 cm and up',
+      pageTitle: 'PERLA DE LA POZA', species: 'Pacific oyster / Japanese oyster — Crassostrea gigas',
+      originTitle: 'ORIGIN IN PRISTINE NATURE RESERVE WATERS',
+      originText: 'Cultivated in a remote area, isolated from population centers and from urban, agricultural or industrial pollution sources, within a high-purity mangrove ecosystem in the Bahía Magdalena – Bahía Almejas Lagoon Complex, Baja California Sur, Mexico.',
+      specsLabel: 'PRODUCT SPECIFICATIONS',
+      specs: [
+        { label:'COMMERCIAL NAME', value:'Perla de la Poza' },
+        { label:'SCIENTIFIC NAME', value:'Crassostrea gigas' },
+        { label:'PRODUCER / BRAND', value:'Ostiones Romero (Romero Oysters)' },
+        { label:'PRESENTATION', value:'Live in whole shell (fresh) / Half shell' },
+        { label:'CULTIVATION GEAR', value:'Suspended long-lines and oyster mesh bags' },
+        { label:'AVAILABILITY', value:'Year-round, scheduled harvest with full lot traceability' }
+      ],
+      morphLabel: 'SHELL MORPHOLOGY', morphText: 'Deep-cupped, well-formed, hard and clean shell; flat upper valve and deeply concave lower valve with a bright mother-of-pearl interior.',
+      sensoryLabel: 'SENSORY PROFILE', sensoryText: 'Firm, creamy, high-fill meat, ivory in color with a distinct dark mantle. Clean marine flavor balanced between crisp oceanic salinity and sweet mineral notes characteristic of pristine waters.',
+      sizesLabel: 'COMMERCIAL SIZES', weightLabel: 'AVG. WEIGHT / PIECE',
+      sizes: [
+        { name:'COCKTAIL / PETITE', length:'6.5 – 7.5 cm', inches:'2.5" – 3.0"', weight:'55 – 75 g' },
+        { name:'SELECT / MEDIUM', length:'7.6 – 9.0 cm', inches:'3.0" – 3.5"', weight:'76 – 95 g' },
+        { name:'EXTRA / JUMBO', length:'> 9.0 cm', inches:'> 3.5"', weight:'> 95 g' }
+      ],
+      packLabel: 'PACKAGING & SHELF LIFE',
+      pack: [
+        { label:'PACKAGING', value:'Waxed carton or insulated box with gel ice packs (no direct contact with freshwater ice) and lot traceability tag.' },
+        { label:'STORAGE TEMPERATURE', value:'2 °C to 5 °C (35.6 °F – 41 °F), unbroken cold chain.' },
+        { label:'SHELF LIFE', value:'7–10 days refrigerated; up to 30 days in filtered seawater holding tanks.' }
+      ],
+      dlLabel: 'DOWNLOADS', dlTitle: 'Technical data sheets', dlText: 'Full Perla de la Poza technical data sheet in three languages (PDF).',
       exportTitle: 'EXPORT QUALITY', exportText: 'Product selected according to the size and quality characteristics required by the buyer.',
       commercialTitle: 'COMMERCIAL QUALITY', commercialText: 'Product intended mainly for the domestic market, available according to size and commercial conditions.',
       note: 'Export quality does not imply automatic export authorization to any country; applicable conditions are confirmed according to the destination market.',
       cta: 'CHECK AVAILABILITY',
       footerTagline:'Quality that comes from the sea. Confidence that reaches your table.', footerRights:'© Romero Oysters', privacy:'Privacy notice'
+    },
+    fr: {
+      nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      pageTitle: 'PERLA DE LA POZA', species: 'Huître creuse du Pacifique / Huître japonaise — Crassostrea gigas',
+      originTitle: 'ORIGINE EN RÉSERVE NATURELLE AUX EAUX PRISTINES',
+      originText: 'Élevée dans une zone isolée, loin des centres urbains et de toute source de pollution urbaine, agricole ou industrielle, au sein d’un écosystème de mangrove d’une grande pureté dans le complexe lagunaire Bahía Magdalena – Bahía Almejas, Basse-Californie du Sud, Mexique.',
+      specsLabel: 'SPÉCIFICATIONS DU PRODUIT',
+      specs: [
+        { label:'NOM COMMERCIAL', value:'Perla de la Poza' },
+        { label:'NOM SCIENTIFIQUE', value:'Crassostrea gigas' },
+        { label:'PRODUCTEUR / MARQUE', value:'Ostiones Romero (Romero Oysters)' },
+        { label:'PRÉSENTATION', value:'Vivante en coquille entière (fraîche) / Demi-coquille' },
+        { label:'TECHNIQUE D’ÉLEVAGE', value:'Filières suspendues (long-line) et poches ostréicoles' },
+        { label:'DISPONIBILITÉ', value:'Toute l’année, sur programmation et avec traçabilité par lot' }
+      ],
+      morphLabel: 'MORPHOLOGIE DE LA COQUILLE', morphText: 'Coquille creuse et profonde, bien formée, dure et propre ; valve supérieure plate et valve inférieure concave à l’intérieur nacré brillant.',
+      sensoryLabel: 'PROFIL SENSORIEL', sensoryText: 'Chair ferme, onctueuse et généreuse, couleur ivoire avec un manteau foncé bien dessiné. Saveur marine nette, équilibrée entre salinité océanique et notes minérales douces propres aux eaux pristines.',
+      sizesLabel: 'CALIBRES COMMERCIAUX', weightLabel: 'POIDS MOYEN / PIÈCE',
+      sizes: [
+        { name:'COCKTAIL / PETITE', length:'6,5 – 7,5 cm', inches:'2,5" – 3,0"', weight:'55 – 75 g' },
+        { name:'SPÉCIALE / MÉDIUM', length:'7,6 – 9,0 cm', inches:'3,0" – 3,5"', weight:'76 – 95 g' },
+        { name:'EXTRA / JUMBO', length:'> 9,0 cm', inches:'> 3,5"', weight:'> 95 g' }
+      ],
+      packLabel: 'CONDITIONNEMENT ET CONSERVATION',
+      pack: [
+        { label:'CONDITIONNEMENT', value:'Caisse cirée ou glacière isotherme avec accumulateurs de froid (sans contact direct avec la glace d’eau douce) et étiquette de traçabilité.' },
+        { label:'TEMPÉRATURE', value:'2 °C à 5 °C, chaîne du froid ininterrompue.' },
+        { label:'DURÉE DE CONSERVATION', value:'7 à 10 jours au frais ; jusqu’à 30 jours en vivier marin filtré.' }
+      ],
+      dlLabel: 'TÉLÉCHARGEMENTS', dlTitle: 'Fiches techniques', dlText: 'Fiche technique complète de Perla de la Poza en trois langues (PDF).',
+      exportTitle: 'QUALITÉ EXPORT', exportText: 'Produit sélectionné selon les caractéristiques de calibre et de qualité exigées par l’acheteur.',
+      commercialTitle: 'QUALITÉ COMMERCIALE', commercialText: 'Produit destiné principalement au marché national, disponible selon le calibre et les conditions commerciales.',
+      note: 'La qualité export n’implique pas une autorisation automatique d’exportation vers tout pays ; les conditions applicables sont confirmées selon le marché de destination.',
+      cta: 'VÉRIFIER LA DISPONIBILITÉ',
+      footerTagline:'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.', footerRights:'© Romero Oysters', privacy:'Mentions de confidentialité'
     }
   };
 
@@ -181,13 +334,18 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
-    const t = this.content[lang];
+    const t = this.content[lang] || this.content.es;
     const active = { background: '#9c7c3d', color: '#10233d', border: 'none', fontSize: '12px', fontWeight: 700, padding: '3px 6px', cursor: 'pointer' };
     const inactive = { background: 'none', color: '#c3cad6', border: 'none', fontSize: '12px', fontWeight: 500, padding: '3px 6px', cursor: 'pointer' };
     return {
-      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'),
-      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive,
-      menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu
+      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'), setLangFr: () => this.setLang('fr'),
+      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive, langFrBtnStyle: lang === 'fr' ? active : inactive,
+      menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
+      downloads: [
+        { code:'ES', name: lang === 'en' ? 'Spanish' : lang === 'fr' ? 'Espagnol' : 'Español', meta:'Ficha Técnica · PDF · 790 KB', href:'/assets/docs/Ficha_Tecnica_Perla_de_la_Poza_ES.pdf', file:'Ficha_Tecnica_Perla_de_la_Poza_ES.pdf' },
+        { code:'EN', name: lang === 'en' ? 'English' : lang === 'fr' ? 'Anglais' : 'Inglés', meta:'Technical Data Sheet · PDF · 780 KB', href:'/assets/docs/Technical_Data_Sheet_Perla_de_la_Poza_EN.pdf', file:'Technical_Data_Sheet_Perla_de_la_Poza_EN.pdf' },
+        { code:'FR', name: lang === 'en' ? 'French' : lang === 'fr' ? 'Français' : 'Francés', meta:'Fiche Technique · PDF · 780 KB', href:'/assets/docs/Fiche_Technique_Perla_de_la_Poza_FR.pdf', file:'Fiche_Technique_Perla_de_la_Poza_FR.pdf' }
+      ]
     };
   }
 }

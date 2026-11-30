@@ -62,6 +62,8 @@
         <button onClick="{{ setLangEs }}" style="{{ langEsBtnStyle }}">ES</button>
         <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
         <button onClick="{{ setLangEn }}" style="{{ langEnBtnStyle }}">EN</button>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
+        <button onClick="{{ setLangFr }}" style="{{ langFrBtnStyle }}">FR</button>
       </div>
       <a href="#quote-form" style="display:none;background:#9c7c3d;color:#10233d;font-weight:600;font-size:12px;letter-spacing:0.05em;padding:11px 18px;white-space:nowrap;" data-desktop-cta="1">{{ t.nav.cta }}</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#f3ede1;font-size:26px;cursor:pointer;line-height:1;padding:4px;display:flex;" data-hamburger="1">☰</button>
@@ -196,6 +198,27 @@ class Component extends DCLogic {
       marketText:'We seek to develop long-term commercial relationships with domestic and international buyers.',
       marketNote:'Ask about availability, documentation and conditions applicable to your destination market.',
       footerTagline:'Quality that comes from the sea. Confidence that reaches your table.', footerRights:'© Romero Oysters', privacy:'Privacy notice'
+    },
+    fr: {
+      nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      b2bTitle: 'VOUS CHERCHEZ UN FOURNISSEUR D’HUÎTRES ?',
+      b2bText: 'Nous répondons aux opportunités commerciales avec restaurants, hôtels, distributeurs, sociétés de négoce et acheteurs en gros.',
+      modelLabel: 'MODÈLE DE VENTE', modelValue: 'Principalement en gros',
+      priceLabel: 'PRIX', priceValue: 'Négocié selon le calibre, la qualité, le volume, la disponibilité, la destination et les conditions commerciales.',
+      formTitle: 'DEMANDER UN DEVIS',
+      fName:'Nom', fCompany:'Entreprise', fCity:'Ville / Pays', fPhone:'Téléphone', fEmail:'E-mail',
+      fBuyerType:'Type d’acheteur', fSize:'Calibre souhaité', fVolume:'Volume approximatif souhaité', fVolumePh:'ex. 200 douzaines/mois',
+      fFrequency:'Fréquence d’achat', fMessage:'Message', fSubmit:'ENVOYER LA DEMANDE', fSuccess:'Merci. Nous avons bien reçu votre demande et vous contacterons rapidement.',
+      contactPrompt:'Indiquez-nous le calibre, le volume et la fréquence dont vous avez besoin. Nous vous répondrons directement pour confirmer la disponibilité et les conditions commerciales.',
+      contactWhatsapp:'ÉCRIRE SUR WHATSAPP', contactEmail:'ENVOYER UN E-MAIL',
+      whatsappAlt: 'Je préfère écrire sur WhatsApp',
+      buyerTypes: ['Restaurant','Hôtel','Distributeur','Société de négoce','Marché de gros','Importateur','Autre'],
+      sizeOptions: ['8–9 cm','10 cm et plus','Les deux'],
+      freqOptions: ['Ponctuelle','Hebdomadaire','Bimensuelle','Mensuelle'],
+      marketTitle:'UN PRODUIT DE BASSE-CALIFORNIE DU SUD POUR DE NOUVEAUX MARCHÉS',
+      marketText:'Nous cherchons à développer des relations commerciales durables avec des acheteurs nationaux et internationaux.',
+      marketNote:'Renseignez-vous sur la disponibilité, la documentation et les conditions applicables à votre marché de destination.',
+      footerTagline:'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.', footerRights:'© Romero Oysters', privacy:'Mentions de confidentialité'
     }
   };
 
@@ -205,12 +228,12 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
-    const t = this.content[lang];
+    const t = this.content[lang] || this.content.es;
     const active = { background: '#9c7c3d', color: '#10233d', border: 'none', fontSize: '12px', fontWeight: 700, padding: '3px 6px', cursor: 'pointer' };
     const inactive = { background: 'none', color: '#c3cad6', border: 'none', fontSize: '12px', fontWeight: 500, padding: '3px 6px', cursor: 'pointer' };
     return {
-      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'),
-      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive,
+      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'), setLangFr: () => this.setLang('fr'),
+      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive, langFrBtnStyle: lang === 'fr' ? active : inactive,
       menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu
     };
   }

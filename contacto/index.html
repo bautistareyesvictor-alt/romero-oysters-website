@@ -59,6 +59,8 @@
         <button onClick="{{ setLangEs }}" style="{{ langEsBtnStyle }}">ES</button>
         <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
         <button onClick="{{ setLangEn }}" style="{{ langEnBtnStyle }}">EN</button>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
+        <button onClick="{{ setLangFr }}" style="{{ langFrBtnStyle }}">FR</button>
       </div>
       <a href="/comercializacion/" style="display:none;background:#9c7c3d;color:#10233d;font-weight:600;font-size:12px;letter-spacing:0.05em;padding:11px 18px;white-space:nowrap;" data-desktop-cta="1">{{ t.nav.cta }}</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#f3ede1;font-size:26px;cursor:pointer;line-height:1;padding:4px;display:flex;" data-hamburger="1">☰</button>
@@ -108,7 +110,7 @@
           </div>
           <div>
             <div style="font-size:11px;letter-spacing:0.1em;color:#9c7c3d;font-weight:600;margin-bottom:4px;">{{ t.locationLabel }}</div>
-            <div style="font-size:16px;color:#10233d;line-height:1.5;">Poza Grande, Comondú, Baja California Sur, México.</div>
+            <div style="font-size:16px;color:#10233d;line-height:1.5;">Poza Grande · Zona 4, Estero Norte A. López Mateos<br />Bahía Magdalena – Bahía Almejas, Comondú, Baja California Sur, México.</div>
           </div>
         </div>
 
@@ -174,6 +176,14 @@ class Component extends DCLogic {
       btnWhatsapp:'WHATSAPP', btnEmail:'EMAIL', btnQuote:'REQUEST A QUOTE',
       quote: 'Quality that comes from the sea. Confidence that reaches your table.',
       footerTagline:'Quality that comes from the sea. Confidence that reaches your table.', footerRights:'© Romero Oysters', privacy:'Privacy notice'
+    },
+    fr: {
+      nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      pageTitle: 'CONTACT', contactLabel: 'CONTACT COMMERCIAL', role: 'Chief Commercial Officer — Développement de marché et relations commerciales',
+      phoneLabel:'TÉLÉPHONE', phoneNote:'WhatsApp et appels', emailLabel:'E-MAIL', facebookLabel:'FACEBOOK', locationLabel:'LOCALISATION',
+      btnWhatsapp:'WHATSAPP', btnEmail:'E-MAIL', btnQuote:'DEMANDER UN DEVIS',
+      quote: 'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.',
+      footerTagline:'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.', footerRights:'© Romero Oysters', privacy:'Mentions de confidentialité'
     }
   };
 
@@ -183,12 +193,12 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
-    const t = this.content[lang];
+    const t = this.content[lang] || this.content.es;
     const active = { background: '#9c7c3d', color: '#10233d', border: 'none', fontSize: '12px', fontWeight: 700, padding: '3px 6px', cursor: 'pointer' };
     const inactive = { background: 'none', color: '#c3cad6', border: 'none', fontSize: '12px', fontWeight: 500, padding: '3px 6px', cursor: 'pointer' };
     return {
-      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'),
-      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive,
+      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'), setLangFr: () => this.setLang('fr'),
+      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive, langFrBtnStyle: lang === 'fr' ? active : inactive,
       menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu
     };
   }

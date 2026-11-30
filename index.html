@@ -59,6 +59,8 @@
         <button onClick="{{ setLangEs }}" style="{{ langEsBtnStyle }}">ES</button>
         <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
         <button onClick="{{ setLangEn }}" style="{{ langEnBtnStyle }}">EN</button>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
+        <button onClick="{{ setLangFr }}" style="{{ langFrBtnStyle }}">FR</button>
       </div>
       <a href="/comercializacion/" style="display:none;background:#9c7c3d;color:#10233d;font-weight:600;font-size:12px;letter-spacing:0.05em;padding:11px 18px;white-space:nowrap;" data-desktop-cta="1">{{ t.nav.cta }}</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#f3ede1;font-size:26px;cursor:pointer;line-height:1;padding:4px;display:flex;" data-hamburger="1">☰</button>
@@ -370,13 +372,13 @@ class Component extends DCLogic {
   state = { lang: (() => { try { return localStorage.getItem('romero_lang') || 'es'; } catch (e) { return 'es'; } })(), menuOpen: false, certOpen: false, lightboxIndex: null };
 
   images = [
-    { src: '/assets/photo-hero-hand-oysters.jpg', capEs: 'Cosecha en Poza Grande', capEn: 'Harvest at Poza Grande' },
-    { src: '/assets/photo-closed-oyster.jpg', capEs: 'Ostión cerrado', capEn: 'Closed oyster' },
-    { src: '/assets/photo-open-oyster-1.jpg', capEs: 'Ostión abierto', capEn: 'Open oyster' },
-    { src: '/assets/photo-open-oyster-2.jpg', capEs: 'Textura y frescura', capEn: 'Texture and freshness' },
-    { src: '/assets/photo-open-oyster-redshirt.jpg', capEs: 'Detalle de producto', capEn: 'Product detail' },
-    { src: '/assets/photo-oysters-gloves-2.jpg', capEs: 'Producto recién cosechado', capEn: 'Freshly harvested product' },
-    { src: '/assets/photo-hero-dock.jpg', capEs: 'Entorno de producción', capEn: 'Production environment' }
+    { src: '/assets/photo-hero-hand-oysters.jpg', capEs: 'Cosecha en Poza Grande', capFr: 'Récolte à Poza Grande', capEn: 'Harvest at Poza Grande' },
+    { src: '/assets/photo-closed-oyster.jpg', capEs: 'Ostión cerrado', capFr: 'Huître fermée', capEn: 'Closed oyster' },
+    { src: '/assets/photo-open-oyster-1.jpg', capEs: 'Ostión abierto', capFr: 'Huître ouverte', capEn: 'Open oyster' },
+    { src: '/assets/photo-open-oyster-2.jpg', capEs: 'Textura y frescura', capFr: 'Texture et fraîcheur', capEn: 'Texture and freshness' },
+    { src: '/assets/photo-open-oyster-redshirt.jpg', capEs: 'Detalle de producto', capFr: 'Détail du produit', capEn: 'Product detail' },
+    { src: '/assets/photo-oysters-gloves-2.jpg', capEs: 'Producto recién cosechado', capFr: 'Produit fraîchement récolté', capEn: 'Freshly harvested product' },
+    { src: '/assets/photo-hero-dock.jpg', capEs: 'Entorno de producción', capFr: 'Environnement de production', capEn: 'Production environment' }
   ];
 
   content = {
@@ -481,6 +483,57 @@ class Component extends DCLogic {
       marketText:'We seek to develop long-term commercial relationships with domestic and international buyers.',
       marketNote:'Ask about availability, documentation and conditions applicable to your destination market.',
       footerTagline:'Quality that comes from the sea. Confidence that reaches your table.', footerRights:'© Romero Oysters', privacy:'Privacy notice'
+    },
+    fr: {
+      nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      heroHeadline: 'HUÎTRES ÉLEVÉES EN BASSE-CALIFORNIE DU SUD',
+      heroSub: 'Production d’huître creuse japonaise à Poza Grande, B.C.S., garantie par la qualité, la traçabilité et une documentation sanitaire.',
+      heroCta1: 'DEMANDER UN DEVIS', heroCta2: 'DÉCOUVRIR NOTRE PRODUIT',
+      heroLocation: 'Poza Grande • Basse-Californie du Sud • Mexique',
+      heroTagline: 'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.',
+      producerTitle: 'DE LA MER DIRECTEMENT À NOS CLIENTS',
+      producerText1: 'Chez Romero Oysters, nous produisons l’huître creuse japonaise (Crassostrea gigas) à Poza Grande, Basse-Californie du Sud.',
+      producerText2: 'Notre exploitation s’attache à offrir un produit d’origine identifiée, avec un service direct aux acheteurs et une orientation commerciale vers le marché de gros.',
+      ind1label:'PRODUCTEUR', ind1value:'Romero Oysters', ind2label:'ORIGINE', ind2value:'Poza Grande, B.C.S.',
+      ind3label:'ESPÈCE', ind3value:'Crassostrea gigas', ind4label:'MARCHÉ', ind4value:'Gros / B2B',
+      productTitle:'NOTRE HUÎTRE', productSpecies:'HUÎTRE CREUSE JAPONAISE — Crassostrea gigas',
+      sizesLabel:'CALIBRES DISPONIBLES', size1:'8–9 cm', size2:'10 cm et plus',
+      exportTitle:'QUALITÉ EXPORT', exportText:'Produit sélectionné selon les caractéristiques de calibre et de qualité exigées par l’acheteur.',
+      commercialTitle:'QUALITÉ COMMERCIALE', commercialText:'Produit destiné principalement au marché national, disponible selon le calibre et les conditions commerciales.',
+      productCta:'VÉRIFIER LA DISPONIBILITÉ',
+      capacityTitle:'CAPACITÉ POUR APPROVISIONNER LE MARCHÉ', capacityNumber:'8 000', capacityUnit:'DOUZAINES PAR MOIS (JUSQU’À)',
+      capacityNote:'Sous réserve de disponibilité, de saison et de planification des commandes. Pour les opérations en volume, nous recommandons de planifier les commandes à l’avance.',
+      capacityCta:'DEMANDER DES INFORMATIONS COMMERCIALES',
+      qualityTitle:'UNE QUALITÉ GARANTIE DÈS L’ORIGINE',
+      qualityIntro:'Notre exploitation dispose d’une documentation sanitaire délivrée par l’autorité compétente pour la zone de production.',
+      certLabel1:'AUTORITÉ', certValue1:'COFEPRIS / Secretaría de Salud (autorité sanitaire mexicaine)',
+      certLabel2:'N° D’AVIS OFFICIEL', certValue2:'253301707X0163',
+      certLabel3:'CODE', certValue3:'MX 3-244 MC',
+      certLabel4:'ZONE', certValue4:'Complexe lagunaire Bahía Magdalena – Bahía Almejas (Zone 4), municipalité de Comondú, B.C.S.',
+      certLabel5:'CLASSEMENT', certValue5:'APPROUVÉE',
+      certLabel6:'NORME DE RÉFÉRENCE', certValue6:'NOM-242-SSA1-2009',
+      certLabel7:'ESPÈCE CONCERNÉE', certValue7:'Huître creuse japonaise (Crassostrea gigas)',
+      permitLabel1:'PERMIS D’AQUACULTURE DE DÉVELOPPEMENT', permitValue1:'PAF/DGOPA-090/2024',
+      permitLabel2:'VALIDITÉ DU PERMIS', permitValue2:'25 novembre 2028',
+      permitNote:'Le certificat sanitaire et le permis aquacole sont des documents distincts, chacun avec sa propre durée de validité.',
+      checklist: ['Zone classée APPROUVÉE','Certificat de qualité sanitaire de l’eau et du produit','Origine identifiée','Production dans le polygone autorisé','Documentation sanitaire'],
+      docsButton:'VOIR LA DOCUMENTATION', docsModalTitle:'Documentation sanitaire et permis',
+      docsModalNote:'Ces informations correspondent aux documents officiels fournis par Romero Oysters. Les documents complets sont disponibles sur demande.',
+      traceTitle:'DE L’ORIGINE À L’ACHETEUR',
+      traceText:'Nous veillons à garder l’origine du produit identifiée et à offrir des garanties à nos clients, de la zone de production jusqu’à l’opération commerciale.',
+      traceSteps:['ÉLEVAGE','RÉCOLTE','SÉLECTION','CALIBRAGE','PRÉPARATION DE LA COMMANDE','LIVRAISON / LOGISTIQUE'],
+      sustainTitle:'AQUACULTURE ET MER',
+      sustainText:'Les huîtres sont des organismes filtreurs. L’élevage de mollusques bivalves peut s’intégrer à des systèmes aquacoles nécessitant peu d’aliments extérieurs, en harmonie avec l’environnement lagunaire où ils sont produits.',
+      galleryTitle:'DÉCOUVREZ NOTRE PRODUIT', gallerySub:'Photographies réelles de notre produit et de notre zone de production.', galleryCta:'VOIR TOUTE LA GALERIE',
+      b2bTitle:'VOUS CHERCHEZ UN FOURNISSEUR D’HUÎTRES ?',
+      b2bText:'Nous répondons aux opportunités commerciales avec restaurants, hôtels, distributeurs, sociétés de négoce et acheteurs en gros.',
+      b2bModelLabel:'MODÈLE DE VENTE', b2bModelValue:'Principalement en gros',
+      b2bPriceLabel:'PRIX', b2bPriceValue:'Négocié selon le calibre, la qualité, le volume, la disponibilité, la destination et les conditions commerciales',
+      b2bCta:'DEMANDER UN DEVIS',
+      marketTitle:'UN PRODUIT DE BASSE-CALIFORNIE DU SUD POUR DE NOUVEAUX MARCHÉS',
+      marketText:'Nous cherchons à développer des relations commerciales durables avec des acheteurs nationaux et internationaux.',
+      marketNote:'Renseignez-vous sur la disponibilité, la documentation et les conditions applicables à votre marché de destination.',
+      footerTagline:'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.', footerRights:'© Romero Oysters', privacy:'Mentions de confidentialité'
     }
   };
 
@@ -497,15 +550,15 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
-    const t = this.content[lang];
+    const t = this.content[lang] || this.content.es;
     const active = { background: '#9c7c3d', color: '#10233d', border: 'none', fontSize: '12px', fontWeight: 700, padding: '3px 6px', cursor: 'pointer' };
     const inactive = { background: 'none', color: '#c3cad6', border: 'none', fontSize: '12px', fontWeight: 500, padding: '3px 6px', cursor: 'pointer' };
-    const gallery = this.images.map((img, i) => ({ src: img.src, caption: lang === 'en' ? img.capEn : img.capEs, onOpen: () => this.openLightbox(i) }));
+    const gallery = this.images.map((img, i) => ({ src: img.src, caption: lang === 'en' ? img.capEn : lang === 'fr' ? img.capFr : img.capEs, onOpen: () => this.openLightbox(i) }));
     const lightboxImg = this.state.lightboxIndex !== null ? gallery[this.state.lightboxIndex] : null;
     return {
       t, lang,
-      setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'),
-      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive,
+      setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'), setLangFr: () => this.setLang('fr'),
+      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive, langFrBtnStyle: lang === 'fr' ? active : inactive,
       menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
       certOpen: this.state.certOpen, openCert: this.openCert, closeCert: this.closeCert, stopClick: this.stopClick,
       gallery, lightboxImg, openLightbox: this.openLightbox, closeLightbox: this.closeLightbox, nextLightbox: this.nextLightbox, prevLightbox: this.prevLightbox,

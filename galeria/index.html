@@ -61,6 +61,8 @@
         <button onClick="{{ setLangEs }}" style="{{ langEsBtnStyle }}">ES</button>
         <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
         <button onClick="{{ setLangEn }}" style="{{ langEnBtnStyle }}">EN</button>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;">|</span>
+        <button onClick="{{ setLangFr }}" style="{{ langFrBtnStyle }}">FR</button>
       </div>
       <a href="/comercializacion/" style="display:none;background:#9c7c3d;color:#10233d;font-weight:600;font-size:12px;letter-spacing:0.05em;padding:11px 18px;white-space:nowrap;" data-desktop-cta="1">{{ t.nav.cta }}</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#f3ede1;font-size:26px;cursor:pointer;line-height:1;padding:4px;display:flex;" data-hamburger="1">☰</button>
@@ -92,7 +94,7 @@
 
   <section style="padding:40px 32px 100px;max-width:1280px;margin:0 auto;">
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;" data-gallery-grid="1">
-      <sc-for list="{{ gallery }}" as="img" hint-placeholder-count="7">
+      <sc-for list="{{ gallery }}" as="img" hint-placeholder-count="10">
         <div onClick="{{ img.onOpen }}" style="cursor:pointer;overflow:hidden;aspect-ratio:4/5;position:relative;">
           <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-dc-src="{{ img.src }}" alt="{{ img.caption }}" style="width:100%;height:100%;object-fit:cover;" />
           <div style="position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(11,26,46,0.75));color:#faf7f1;font-size:12px;padding:20px 12px 10px;">{{ img.caption }}</div>
@@ -147,13 +149,16 @@ class Component extends DCLogic {
   state = { lang: (() => { try { return localStorage.getItem('romero_lang') || 'es'; } catch (e) { return 'es'; } })(), menuOpen: false, lightboxIndex: null };
 
   images = [
-    { src: '/assets/photo-closed-oyster.jpg', capEs: 'Ostión cerrado', capEn: 'Closed oyster' },
-    { src: '/assets/photo-open-oyster-1.jpg', capEs: 'Ostión abierto', capEn: 'Open oyster' },
-    { src: '/assets/photo-open-oyster-2.jpg', capEs: 'Textura y frescura', capEn: 'Texture and freshness' },
-    { src: '/assets/photo-open-oyster-redshirt.jpg', capEs: 'Detalle de producto', capEn: 'Product detail' },
-    { src: '/assets/photo-oysters-gloves-2.jpg', capEs: 'Producto recién cosechado', capEn: 'Freshly harvested product' },
-    { src: '/assets/photo-hero-hand-oysters.jpg', capEs: 'Cosecha en Poza Grande', capEn: 'Harvest at Poza Grande' },
-    { src: '/assets/photo-hero-dock.jpg', capEs: 'Entorno de producción', capEn: 'Production environment' }
+    { src: '/assets/photo-closed-oyster.jpg', capEs: 'Ostión cerrado', capFr: 'Huître fermée', capEn: 'Closed oyster' },
+    { src: '/assets/photo-open-oyster-1.jpg', capEs: 'Ostión abierto', capFr: 'Huître ouverte', capEn: 'Open oyster' },
+    { src: '/assets/photo-open-oyster-2.jpg', capEs: 'Textura y frescura', capFr: 'Texture et fraîcheur', capEn: 'Texture and freshness' },
+    { src: '/assets/photo-open-oyster-redshirt.jpg', capEs: 'Detalle de producto', capFr: 'Détail du produit', capEn: 'Product detail' },
+    { src: '/assets/photo-oysters-gloves-2.jpg', capEs: 'Producto recién cosechado', capFr: 'Produit fraîchement récolté', capEn: 'Freshly harvested product' },
+    { src: '/assets/photo-hero-hand-oysters.jpg', capEs: 'Cosecha en Poza Grande', capFr: 'Récolte à Poza Grande', capEn: 'Harvest at Poza Grande' },
+    { src: '/assets/photo-hero-dock.jpg', capEs: 'Entorno de producción', capFr: 'Environnement de production', capEn: 'Production environment' },
+    { src: '/assets/photo-longline-estero.jpg', capEs: 'Sistema long-line en el estero, rodeado de manglar', capFr: 'Filières long-line dans l’estuaire, bordées de mangroves', capEn: 'Long-line system in the estuary, surrounded by mangrove' },
+    { src: '/assets/photo-marea-baja-atardecer.jpg', capEs: 'Zona de cultivo en marea baja', capFr: 'Zone d’élevage à marée basse', capEn: 'Farming area at low tide' },
+    { src: '/assets/photo-lineas-cultivo-agua.jpg', capEs: 'Líneas de cultivo en aguas del estero', capFr: 'Lignes d’élevage dans les eaux de l’estuaire', capEn: 'Cultivation lines in estuary waters' }
   ];
 
   content = {
@@ -166,6 +171,11 @@ class Component extends DCLogic {
       nav: { home:'HOME', about:'ABOUT US', product:'OUR OYSTER', quality:'QUALITY & CERTIFICATIONS', production:'PRODUCTION', gallery:'GALLERY', commercial:'COMMERCIAL', contact:'CONTACT', cta:'REQUEST A QUOTE' },
       pageTitle: 'GET TO KNOW OUR PRODUCT', subtitle: 'Real photographs of our product and production area.',
       footerTagline:'Quality that comes from the sea. Confidence that reaches your table.', footerRights:'© Romero Oysters', privacy:'Privacy notice'
+    },
+    fr: {
+      nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      pageTitle: 'DÉCOUVREZ NOTRE PRODUIT', subtitle: 'Photographies réelles de notre produit et de notre zone de production.',
+      footerTagline:'Une qualité qui vient de la mer. Une confiance qui arrive à votre table.', footerRights:'© Romero Oysters', privacy:'Mentions de confidentialité'
     }
   };
 
@@ -179,14 +189,14 @@ class Component extends DCLogic {
 
   renderVals() {
     const lang = this.state.lang;
-    const t = this.content[lang];
+    const t = this.content[lang] || this.content.es;
     const active = { background: '#9c7c3d', color: '#10233d', border: 'none', fontSize: '12px', fontWeight: 700, padding: '3px 6px', cursor: 'pointer' };
     const inactive = { background: 'none', color: '#c3cad6', border: 'none', fontSize: '12px', fontWeight: 500, padding: '3px 6px', cursor: 'pointer' };
-    const gallery = this.images.map((img, i) => ({ src: img.src, caption: lang === 'en' ? img.capEn : img.capEs, onOpen: () => this.openLightbox(i) }));
+    const gallery = this.images.map((img, i) => ({ src: img.src, caption: lang === 'en' ? img.capEn : lang === 'fr' ? img.capFr : img.capEs, onOpen: () => this.openLightbox(i) }));
     const lightboxImg = this.state.lightboxIndex !== null ? gallery[this.state.lightboxIndex] : null;
     return {
-      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'),
-      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive,
+      t, lang, setLangEs: () => this.setLang('es'), setLangEn: () => this.setLang('en'), setLangFr: () => this.setLang('fr'),
+      langEsBtnStyle: lang === 'es' ? active : inactive, langEnBtnStyle: lang === 'en' ? active : inactive, langFrBtnStyle: lang === 'fr' ? active : inactive,
       menuOpen: this.state.menuOpen, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
       gallery, lightboxImg, closeLightbox: this.closeLightbox, nextLightbox: this.nextLightbox, prevLightbox: this.prevLightbox
     };
