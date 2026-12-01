@@ -110,6 +110,23 @@
     </div>
   </section>
 
+  <section id="fundador" style="padding:96px 32px;background:#10233d;">
+    <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px;align-items:start;">
+      <figure style="margin:0;">
+        <img src="/assets/founder-francisco-javier-romero-osuna.jpg" alt="{{ t.founderAlt }}" style="width:100%;height:auto;aspect-ratio:1086/1242;object-fit:cover;" />
+        <figcaption style="margin-top:14px;font-size:13px;letter-spacing:0.06em;color:#c3cad6;">{{ t.founderCaption }}</figcaption>
+      </figure>
+      <div>
+        <div style="color:#c9a869;font-size:12px;letter-spacing:0.16em;font-weight:700;margin-bottom:14px;">{{ t.founderLabel }}</div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,42px);font-weight:600;color:#faf7f1;margin:0 0 8px;line-height:1.15;">{{ t.founderName }}</h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#e7e0d3;margin:0 0 30px;line-height:1.4;">{{ t.founderTagline }}</p>
+        <sc-for list="{{ t.founderStory }}" as="para" hint-placeholder-count="6">
+          <p style="font-size:16px;line-height:1.8;color:#c3cad6;margin:0 0 18px;">{{ para }}</p>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
   <section style="padding:88px 32px;max-width:900px;margin:0 auto;">
     <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.6vw,36px);font-weight:600;color:#10233d;margin:0 0 32px;text-align:center;">{{ t.commitTitle }}</h2>
     <div style="display:flex;flex-direction:column;gap:0;">
@@ -161,6 +178,18 @@ class Component extends DCLogic {
   content = {
     es: {
       nav: { home:'INICIO', about:'NOSOTROS', product:'NUESTRO OSTIÓN', quality:'CALIDAD Y CERTIFICACIONES', production:'PRODUCCIÓN', gallery:'GALERÍA', commercial:'COMERCIALIZACIÓN', contact:'CONTACTO', cta:'SOLICITAR COTIZACIÓN' },
+      founderLabel: 'NUESTRO FUNDADOR',
+      founderName: 'Ing. en Pesquerías Francisco Javier Romero Osuna',
+      founderTagline: 'Una visión que nace del mar y crece con propósito.',
+      founderCaption: 'Ing. Francisco Javier Romero Osuna, fundador de Romero Oysters',
+      founderAlt: 'Ing. Francisco Javier Romero Osuna, fundador de Romero Oysters',
+      founderStory: [
+        'Hace cinco años, en su comunidad natal de La Poza Grande, el Ing. en Pesquerías Francisco Javier Romero Osuna inició, junto a su padre, quien lleva su mismo nombre, un proyecto familiar enfocado en el cultivo de ostión.',
+        'Desde sus inicios, este proyecto ha estado marcado por una búsqueda constante de perfeccionamiento, con el objetivo de ofrecer a sus clientes un producto de calidad excepcional y compartir el sabor de un verdadero manjar: el ostión de La Poza Grande.',
+        'Con el paso del tiempo, Francisco ha enfocado sus esfuerzos en fortalecer y hacer crecer el proyecto, desarrollando las capacidades necesarias para llevar su producto a nuevos mercados y, eventualmente, a cualquier mesa del mundo.',
+        'Su formación como Ingeniero en Pesquerías ha sido fundamental para construir una visión que va más allá de la producción. Una filosofía de trabajo basada en el aprovechamiento responsable de los recursos, el respeto al medio ambiente y el compromiso con el bienestar de las comunidades.',
+        'Hoy, Romero Oysters representa cinco años de trabajo, aprendizaje y evolución. Un proyecto que conserva sus raíces familiares, pero que mira hacia el futuro con una convicción clara: demostrar que es posible producir con excelencia, crecer de manera sostenible y generar oportunidades sin dejar de cuidar el entorno que nos da origen.'
+      ],
       pageTitle: 'NOSOTROS',
       p1: 'En Romero Oysters cultivamos ostión japonés (Crassostrea gigas) en Poza Grande, Zona 4 del Estero Norte Adolfo López Mateos, dentro del Complejo Lagunar Bahía Magdalena – Bahía Almejas, Baja California Sur: una zona remota de manglar, libre de asentamientos urbanos y fuentes contaminantes.',
       p2: 'Nuestra operación está enfocada en ofrecer un producto de origen identificado, con atención directa a compradores y comercialización orientada al mercado mayorista.',
@@ -178,6 +207,18 @@ class Component extends DCLogic {
     },
     en: {
       nav: { home:'HOME', about:'ABOUT US', product:'OUR OYSTER', quality:'QUALITY & CERTIFICATIONS', production:'PRODUCTION', gallery:'GALLERY', commercial:'COMMERCIAL', contact:'CONTACT', cta:'REQUEST A QUOTE' },
+      founderLabel: 'OUR FOUNDER',
+      founderName: 'Francisco Javier Romero Osuna, Fisheries Engineer',
+      founderTagline: 'A vision born from the sea, growing with purpose.',
+      founderCaption: 'Francisco Javier Romero Osuna, founder of Romero Oysters',
+      founderAlt: 'Francisco Javier Romero Osuna, founder of Romero Oysters',
+      founderStory: [
+        'Five years ago, in his hometown of La Poza Grande, Fisheries Engineer Francisco Javier Romero Osuna started a family oyster-farming project together with his father, who shares his name.',
+        'From the very beginning, the project has been driven by a constant pursuit of improvement, with the goal of offering clients a product of exceptional quality and sharing the taste of a true delicacy: the oyster of La Poza Grande.',
+        'Over time, Francisco has focused his efforts on strengthening and growing the project, building the capabilities needed to bring his product to new markets and, eventually, to any table in the world.',
+        'His training as a Fisheries Engineer has been key to building a vision that goes beyond production: a working philosophy based on the responsible use of resources, respect for the environment and a commitment to the well-being of communities.',
+        'Today, Romero Oysters represents five years of work, learning and growth. A project that keeps its family roots while looking to the future with a clear conviction: to show that it is possible to produce with excellence, grow sustainably and create opportunities while caring for the environment we come from.'
+      ],
       pageTitle: 'ABOUT US',
       p1: 'At Romero Oysters we farm Japanese oyster (Crassostrea gigas) in Poza Grande, Zone 4 of Estero Norte Adolfo López Mateos, within the Bahía Magdalena – Bahía Almejas Lagoon Complex, Baja California Sur: a remote mangrove area free from urban settlements and pollution sources.',
       p2: 'Our operation is focused on offering a product of identified origin, with direct attention to buyers and a commercial focus on the wholesale market.',
@@ -195,6 +236,18 @@ class Component extends DCLogic {
     },
     fr: {
       nav: { home:'ACCUEIL', about:'À PROPOS', product:'NOTRE HUÎTRE', quality:'QUALITÉ ET CERTIFICATIONS', production:'PRODUCTION', gallery:'GALERIE', commercial:'COMMERCIALISATION', contact:'CONTACT', cta:'DEMANDER UN DEVIS' },
+      founderLabel: 'NOTRE FONDATEUR',
+      founderName: 'Francisco Javier Romero Osuna, ingénieur halieute',
+      founderTagline: 'Une vision née de la mer, qui grandit avec un sens.',
+      founderCaption: 'Francisco Javier Romero Osuna, fondateur de Romero Oysters',
+      founderAlt: 'Francisco Javier Romero Osuna, fondateur de Romero Oysters',
+      founderStory: [
+        'Il y a cinq ans, dans son village natal de La Poza Grande, l’ingénieur halieute Francisco Javier Romero Osuna a lancé, avec son père qui porte le même nom, un projet familial consacré à l’élevage d’huîtres.',
+        'Dès ses débuts, ce projet a été guidé par une recherche constante d’amélioration, avec l’objectif d’offrir à ses clients un produit d’une qualité exceptionnelle et de partager la saveur d’un véritable délice : l’huître de La Poza Grande.',
+        'Au fil du temps, Francisco a concentré ses efforts sur le renforcement et le développement du projet, en bâtissant les capacités nécessaires pour porter son produit vers de nouveaux marchés et, à terme, sur toutes les tables du monde.',
+        'Sa formation d’ingénieur halieute a été essentielle pour construire une vision qui va au-delà de la production : une philosophie de travail fondée sur l’exploitation responsable des ressources, le respect de l’environnement et l’engagement envers le bien-être des communautés.',
+        'Aujourd’hui, Romero Oysters représente cinq années de travail, d’apprentissage et d’évolution. Un projet qui garde ses racines familiales tout en regardant l’avenir avec une conviction claire : démontrer qu’il est possible de produire avec excellence, de croître durablement et de créer des opportunités sans cesser de prendre soin de l’environnement qui nous a vu naître.'
+      ],
       pageTitle: 'À PROPOS',
       p1: 'Chez Romero Oysters, nous élevons l’huître creuse japonaise (Crassostrea gigas) à Poza Grande, Zone 4 de l’Estero Norte Adolfo López Mateos, dans le complexe lagunaire Bahía Magdalena – Bahía Almejas, Basse-Californie du Sud : une zone de mangrove isolée, sans agglomérations ni sources de pollution.',
       p2: 'Notre exploitation s’attache à offrir un produit d’origine identifiée, avec un service direct aux acheteurs et une orientation commerciale vers le marché de gros.',
